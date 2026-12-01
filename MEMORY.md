@@ -37,6 +37,7 @@ audience=personal, scope=universal. Selina's cross-project personal memory; reac
 - [edorex/polypoint/pep/](edorex/polypoint/pep/) — Selinas persönliche PEP-Notizen, u. a. Tageslisten. See `edorex/polypoint/pep/MEMORY.md`.
 - [edorex/intern/](edorex/intern/) — Selinas private Notizen zu Edorex-internen Themen (Strategie-Workshop, Umfrage, Dialog mit der GL). Vertraulich, nur personal. See `edorex/intern/MEMORY.md`.
 - [edorex/ge-kvg/efas/](edorex/ge-kvg/efas/) — Selinas persönliche EFAS-Notizen, u. a. Tageslisten. See `edorex/ge-kvg/efas/MEMORY.md`.
+- [edorex/ux-lab/](edorex/ux-lab/) — Selinas UX Lab: Arbeitsweise von UX mit KI erneuern, Pilot neues Designsystem (VeSense als Testfeld). Vorerst privat, nur personal. See `edorex/ux-lab/MEMORY.md`.
 
 ---
 
