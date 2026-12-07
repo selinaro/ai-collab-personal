@@ -30,6 +30,7 @@ audience=personal, scope=universal. Selina's cross-project personal memory; reac
 - [work-style/session-start-reporting.md](_topics/work-style/session-start-reporting.md) — Erste Antwort jeder Session: Rückblick «was lief letztes Mal / wo stehen wir» aus dem jüngsten Close-Eintrag, dann nächste Schritte als Liste. **Load bei jedem Session-Start, auch bei blossem Gruss.**
 - [work-style/tagesliste-als-md.md](_topics/work-style/tagesliste-als-md.md) — Nächste Schritte des Tages zusätzlich als md-Checkliste in `<scope>/tageslisten/JJJJ-MM-TT.md` (Obsidian), im Lauf der Session nachführen (24.11.2026). **Load bei jedem Session-Start.**
 - [work-style/session-close-reporting.md](_topics/work-style/session-close-reporting.md) — Session-Close-Antwort: «Gemerkt» als Liste + Stundenerfassung im Format `Stichwort: Beschreibung in einem Satz` (DE). **Load bei jedem Session-Close.**
+- [design-prinzipien/](_topics/design-prinzipien/) — Selinas eigene Entscheide mit Begründung: `design-systeme.md` (Tokens, Rollen, Ready, Doku) und `projektarbeit.md`. **Ergänzen bei jedem generellen Entscheid.**
 
 ## Scope sub-tree
 
