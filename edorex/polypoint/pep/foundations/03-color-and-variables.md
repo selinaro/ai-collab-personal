@@ -10,8 +10,11 @@ status: zur Durchsicht Selina
 ## ❓ Offene Fragen an Selina (max. 3)
 
 1. **Dark Mode:** 200 von 267 Rollen haben im Modus «Dark» einen anderen Wert als in «Light». Ist Dark offiziell unterstützt, oder «vorbereitet, nicht freigegeben»? → bestimmt den Satz in Abschnitt A7.
+   Antwort: Dark-Mode wird kommen. Aber erst später. Wann ist nicht klar. Offiziell, unterstützt das System Dark noch nicht. Einiges is angelegt aber noch nicht fertiggestellt. Ev. referenz machen in Lgacy?
 2. **Altlasten benennen:** `Schemes/*`, `State Layers/*` (Material 3), `*Maincolors/not-use-Strong/*` und die `…-shadeXXX`-Rollen als «Legacy — do not use in new work» dokumentieren? (Meinung Claude: ja, ehrlich benennen statt verschweigen; Aufräumen ist Übergabe-Thema.)
+   antwort: Ja, unbedingt benennen.
 3. **Freigabe neuer Rollen:** Wen nennen wir in A9 (Person/Rolle)? Hängt an der Antwort von Karin/Luca. Bis dahin Platzhalter «DS owner».
+   Antwort: Niemand hat sich comitted. Karin, Luca und ev. sogar Zoltan, werden das DS zu dritt bewirtschaften.
 
 > Alles andere habe ich entschieden; Stellen mit ⚑ sind Annahmen, die du kurz bestätigen solltest.
 
@@ -21,7 +24,7 @@ status: zur Durchsicht Selina
 
 ## A1 Intro
 
-Color in PDX is never applied directly. Every color a component uses comes from a **role**: a variable that names *what the color is for*, not what it looks like. Roles point to **theme ramps**, theme ramps point to the **base palette**. This keeps components stable when colors change, makes dark mode and future product themes possible, and lets designers and developers talk about the same thing.
+Color in PDX is never applied directly. Every color a component uses comes from a **role**: a variable that names *what the color is for*, not what it looks like. Roles point to **theme ramps**, theme ramps point to the **base palette**. This keeps components stable when colors change, makes dark mode and future product themes possible, and gives designers and developers one shared vocabulary.
 
 ## A2 The three layers
 
@@ -46,10 +49,10 @@ Color in PDX is never applied directly. Every color a component uses comes from 
 
 ## A3 Base palette
 
-- **19 hue families**: mint, grey, blue, darkblue, lightblue, green, linth-green, orange, yellow, red, purple, magenta, brown, func-green, func-red, func-orange, func-yellow, plus black and white.
-- Each family has an **intense** and a **muted** ramp.
-- **22 steps per ramp**: `00` (black) … `50` (the reference color) … `100` (white). The number roughly follows lightness: lower = darker, higher = lighter. Fine steps at the light end (`90, 92, 94, 95, 96, 98, 99`) exist for surfaces and subtle states.
-- `func-*` families are the functional colors (success, error, warning, attention), tuned for contrast.
+- **13 color families** with an **intense** and a **muted** ramp: mint, grey, blue, darkblue, lightblue, green, linth-green, orange, yellow, red, purple, magenta, brown.
+- **4 functional families** with an intense ramp only: func-green, func-red, func-orange, func-yellow — the status colors (success, error, warning, attention), tuned for contrast.
+- Plus single values for **black** and **white**.
+- **21 steps per ramp**: `00` (black), `05`–`40` in steps of 5, `50` (the reference color), `60`, `70`, `80`, `90`, `92`, `94`, `95`, `96`, `98`, `99`, `100` (white). func-green and func-orange have an extra `45`. The number follows lightness: lower = darker, higher = lighter. The fine steps at the light end exist for tinted backgrounds and subtle states.
 - **Ramps stay complete**, even if a step is not used today. Gaps make future themes and dark mode harder; unused base steps cost nothing.
 
 > 🧩 Bau: Swatch-Reihen pro Familie mit `.Color` (bestehend ⚑ prüfen) oder neues `.Documentation/Swatch` (Farbfeld + Variablenname + Hex). Nur ausgewählte Familien zeigen (mint, grey, func-*), Rest als Verweis auf die Variablen-Ansicht.
@@ -58,6 +61,7 @@ Color in PDX is never applied directly. Every color a component uses comes from 
 
 - Theme ramps give base hues a **semantic name**: `Primary`, `Secondary`, `Tertiary`, `Neutral-Variant`, `Disabled`, the status ramps `Error`, `Warning`, `Success`, `Info`, and the accent ramps `Accent-Blue`, `-Darkblue`, `-Green`, `-Lightblue`, `-Linthgreen`, `-Orange`, `-Purple`, `-Yellow`; plus `Black` and `White`.
 - **Steps `000` … `1000`**, mirroring the base steps ×10: `Primary-500` = `mint-50`. Same logic: lower = darker, higher = lighter.
+- **Naming note:** the theme layer lives in the collection `02 Colors Alias`; its variables start with `Theme/…`. "Theme" and "Alias" mean the same layer.
 - Swapping the base hue behind a theme ramp is how a color gets replaced system-wide (e.g. a different Primary for another product).
 - Typical use of steps (pattern, not a rule):
   - `500` main color (fills, strong outlines)
@@ -68,7 +72,7 @@ Color in PDX is never applied directly. Every color a component uses comes from 
 
 ## A5 Roles — how they are named
 
-Pattern: **`*<Category>/<Family>/<role>`** (the `*` keeps roles at the top of the variable picker).
+Pattern: **`*<Category>/<role>`** or **`*<Category>/<Family>/<role>`** — two segments for roles that need no grouping (`*Font-Colors/Label`), three when a family groups several roles (`*Surface/Status/surface-error`). The `*` keeps roles at the top of the variable picker.
 
 | Category | Used for | Examples |
 |---|---|---|
@@ -80,15 +84,17 @@ Pattern: **`*<Category>/<Family>/<role>`** (the `*` keeps roles at the top of th
 | `*Interaction` | Focus rings | `*Interaction/focus-ring`, `focus-ring-on-primary`, `focus-ring-neutral` |
 | `*Component-Colors` | Purpose unique to one component | `*Component-Colors/Track/inactive`, `Content-Background` |
 
-**Families** inside a category group roles by context: `Maincolors`, `Status`, `Accent`, `State` (hover, focus, pressed, selected), `Transparent` (opacity overlays), `Component`.
+**Families** inside a category group roles by context: `Maincolors`, `Status`, `Accent`, `State` (hover, focus, pressed, selected), `Transparent` (fixed opacity overlays, the only roles with raw values), `Component`, and the `On-…` families (`On-Maincolors`, `On-Status`, `On-Accent`).
 
-**`On-` pairs:** every strong fill has a matching content color — `*Maincolors/Accent/accent-purple` ↔ `*Maincolors/On-Accent/on-accent-purple`. Use the pair together; contrast is checked for the pair.
+**`On-` pairs:** a strong fill has a matching content color — `*Maincolors/Accent/accent-purple` ↔ `*Maincolors/On-Accent/on-accent-purple`. Use the pair together and check contrast for the pair (see Accessibility).
+
+**Single-purpose exception:** `*Maincolors/LOGO POLYPOINT` is only for the Polypoint logo.
 
 ## A6 Which role do I use?
 
-1. **Is there a role whose purpose matches?** → Use it. Read the description, not just the name.
-2. **Do several components share this purpose?** → It needs a **generic role**.
-   *Example:* checkbox, radio button and slider halo all use `*Surface/State/Control/selected-hover` — one role, three components.
+1. **Is there a role whose purpose matches?** → Use it. Read the description, not just the name (e.g. `*Icon-Colors/on-brand`: "Icon on a brand surface, e.g. inside a Filled button"). If a role has no description yet, ask before you rely on the name.
+2. **Do two or more components share this purpose?** → It needs a **generic role**.
+   *Example:* the selected checkbox, the selected radio button and the slider handle show the same hover halo, so they share `*Surface/State/Control/selected-hover` — one role, three components.
 3. **Is the purpose unique to one component?** → `*Component-Colors/<Component>/…`.
    *Example:* `*Component-Colors/Track/inactive` exists because no other component has a track.
 4. **Still unsure?** → Don't create anything yet. Ask the DS owner (see A9).
@@ -106,7 +112,8 @@ Pattern: **`*<Category>/<Family>/<role>`** (the `*` keeps roles at the top of th
 
 ## A7 Modes: Light, Dark — and products
 
-- `03 Color Roles` has two modes, **Light** and **Dark**. Components never change; only the value behind each role does. ⚑ *(Satz zum Support-Status von Dark nach deiner Antwort auf Frage 1.)*
+- `03 Color Roles` has two modes, **Light** and **Dark**. Components never change; only the value behind each role does.
+- **Dark mode is prepared, not released.** Many roles already have a Dark value, but the set is not complete or reviewed. Dark is planned for later; until then, design and review in Light only and treat Dark values as work in progress (see Legacy & open work).
 - **Several products, one theme.** smartPEP, myPOLYPOINT and PEP use the same roles. Colors only one product needs get their **own role with a purpose**, and the description says where it may be used (precedent: accent colors for avatars).
 - **Separate product modes** are only worth it when the *same* role must look different per product (e.g. a different Primary). Today this is not the case.
 
@@ -114,24 +121,26 @@ Pattern: **`*<Category>/<Family>/<role>`** (the `*` keeps roles at the top of th
 
 1. Checked A6 — no existing role fits the purpose.
 2. Name follows `*<Category>/<Family>/<role>`; the name states the purpose, not the color or shade.
-3. Points to a **Theme** step (never to Base, never a raw hex).
+3. Points to a **Theme** step — or to another role when it deliberately follows it (e.g. a state that must always match its base role). Never to Base, never a raw hex. Only exception: `*Surface/Transparent/*` opacity overlays.
 4. Dark mode value set.
 5. **Scope** set (fill / stroke / text) so it only appears where it makes sense.
 6. **Description** written: purpose + example + where used. Template: *"<What it colors> in <context>, e.g. <component/state>."*
 7. Contrast checked against its `On-` partner / background (see Accessibility).
-8. Approved by the DS owner and announced in the DS channel.
+8. Agreed by the DS team (see A9) and announced in the DS channel.
+9. Shared with development under the same name, so Figma and code stay aligned.
 
 ## A9 Ownership
 
-New roles, renamed roles and deletions go through the **DS owner** ⚑ *(Name/Rolle nach Antwort Karin/Luca)*. Without one owner, products start adding their own variables and the system drifts apart again.
+The design system is maintained jointly by the DS team (Karin, Luca, Zoltan). New roles, renamed roles and deletions are **agreed by the team before they are created** — not added by one person for one product. Without this step, products start adding their own variables and the system drifts apart again. ⚑ *(Wer im Streitfall entscheidet, ist offen → Governance-Seite.)*
 
-## A10 Legacy — do not use in new work ⚑
+## A10 Legacy & open work — do not use in new work
 
 | What | Why it still exists | Plan |
 |---|---|---|
 | `Schemes/*`, `State Layers/*` | Material 3 starter kit | Rebind by purpose, then delete |
 | `*Maincolors/not-use-Strong/*` | Old strong surfaces | Do not use; replace by `*Maincolors/*` |
-| Roles ending in `-shadeXXX` | Transitional: carry a shade, not a purpose | Replace by purpose roles when touching a component |
+| Roles ending in `-shadeXXX` | Transitional: carry a shade, not a purpose. Still bound in several components, mostly without description | Create the missing purpose roles, then rebind when touching a component |
+| Dark values in `03 Color Roles` | Dark mode prepared, not released | Complete and review before Dark goes live |
 
 Bindings to these are **open work**, even if no pixel changes.
 
@@ -141,15 +150,15 @@ Bindings to these are **open work**, even if no pixel changes.
 
 ## B1 Collections at a glance
 
-| Collection | Content | Modes |
-|---|---|---|
-| `01 Colors Base` | Base palette | – |
-| `02 Colors Alias` | Theme ramps | – |
-| `03 Color Roles` | Color roles | Light, Dark |
-| `Typeface` | Font family (AkkuratStd), weights Light–Black | Baseline, Wireframe |
-| `Typescale` | Display, Headline, Title, Body, Label (size, line height, tracking, weight), paragraph spacing | Baseline |
-| `Shape` | Radius, border width, component sizes | – |
-| `Spacing` | Spacing scale, text alignment corrections | – |
+| Collection | Layer | Content | Modes |
+|---|---|---|---|
+| `01 Colors Base` | Base | Base palette | one |
+| `02 Colors Alias` | Theme | Theme ramps | one |
+| `03 Color Roles` | Roles | Color roles | Light, Dark (prepared) |
+| `Typeface` | – | Font family (AkkuratStd), weights Light–Black | Baseline, Wireframe (switches to a neutral wireframe font) |
+| `Typescale` | – | Display, Headline, Title, Body, Label (size, line height, tracking, weight), paragraph spacing | one |
+| `Shape` | Primitives + component roles | Radius, border width, component sizes | one |
+| `Spacing` | Scale | Spacing scale, text alignment corrections | one |
 
 ## B2 The same principle outside color
 
@@ -158,6 +167,7 @@ Shape follows the same two-step logic as color: **primitive → component role**
 - Primitives: `Radius/None 0 · Minimal 2 · Extra-small 4 · Small 8 · Medium 12 · Large 16 · Extra-large 24 · Full 1000`; `Border/none 0 · hairline 1 · emphasis 2`.
 - Component roles: `Radius Component/Button`, `…/Input`, `Border Component/Focus-Ring`, `Border Component/Handle` …
 - Bind components to the **component role** when one exists. Change `Radius Component/Button` once → all buttons follow.
+- **Why component roles here, but not for color?** Shape decisions are made per component (a button and an input may need different corner radii later, even if they are equal today), and the list stays short. Color has hundreds of uses; per-component color variables would multiply into an unmaintainable list. So: color roles are grouped by **purpose**, shape roles by **component**.
 
 Spacing is a single **scale** (`Basic/none 0` … `Basic/xxxxxl 128`: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128) and is bound directly — spacing has no per-component meaning that would need a role.
 
@@ -169,12 +179,12 @@ Spacing is a single **scale** (`Basic/none 0` … `Basic/xxxxxl 128`: 0, 2, 4, 8
 
 ## B4 Scopes and descriptions
 
-- **Scopes** limit where a variable is offered (fill, stroke, text, gap, radius …). Base and Theme are hidden from the picker ⚑ *(prüfen)* so they cannot be bound by accident.
-- **Descriptions** are part of the variable: purpose + example. Today 75 of 267 color roles have one — the rest is open work (see Governance).
+- **Scopes** limit where a variable is offered (fill, stroke, text, gap, radius …). Base and Theme variables have no scope, so they never appear in the picker and cannot be bound by accident. ⚑ *(Ausnahme: Base-Variable `Text` hat «All scopes» und ist verwaist → löschen? Paket 1.)*
+- **Descriptions** are part of the variable: purpose + example. Today 75 of 267 active color roles (legacy not counted) have one — the rest is open work (see Governance).
 
 ## B5 Text Alignment Correction
 
-`Spacing/Text Alignment Correction/*` (2–8 px) compensates the font's vertical metrics in specific components (badge, button, label, app bar, icon + text). They are **optical corrections, not spacing**: use only in the component they are named after. ⚑ *(Nach «Recompute text layout» gezielt auf 0 setzen — Stand in Known issues.)*
+`Spacing/Text Alignment Correction/*` (six values, 2–8 px) compensates the font's vertical metrics in specific components (badge, button, autocomplete menu item, label, app bar, icon + text). They are **optical corrections, not spacing**: use only in the component they are named after. Their scopes are not restricted yet, so the picker offers them everywhere — open work. ⚑ *(Nach «Recompute text layout» gezielt auf 0 setzen — Stand in Known issues.)*
 
 ---
 
