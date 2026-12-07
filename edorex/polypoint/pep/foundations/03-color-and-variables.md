@@ -28,11 +28,11 @@ Color in PDX is never applied directly. Every color a component uses comes from 
 
 ## A2 The three layers
 
-| Layer | Collection | What it holds | Example | Bind to components? |
-|---|---|---|---|---|
-| 1 Base | `01 Colors Base` | Raw color values in full ramps. No meaning. | `color/mint/intense/mint-50` | **Never** |
-| 2 Theme | `02 Colors Alias` | Semantic ramps: which base hue is *Primary*, *Error*, *Accent-Purple* … | `Theme/Primary/Primary-500` | **Never** |
-| 3 Roles | `03 Color Roles` | Purpose: where and why a color is used. Has Light/Dark modes. | `*Maincolors/Maincolors/primary` | **Always** |
+| Layer   | Collection        | What it holds                                                           | Example                          | Bind to components? |
+| ------- | ----------------- | ----------------------------------------------------------------------- | -------------------------------- | ------------------- |
+| 1 Base  | `01 Colors Base`  | Raw color values in full ramps. No meaning.                             | `color/mint/intense/mint-50`     | **Never**           |
+| 2 Theme | `02 Colors Theme` | Semantic ramps: which base hue is *Primary*, *Error*, *Accent-Purple* … | `Theme/Primary/Primary-500`      | **Never**           |
+| 3 Roles | `03 Color Roles`  | Purpose: where and why a color is used. Has Light/Dark modes.           | `*Maincolors/Maincolors/primary` | **Always**          |
 
 **Example chain**
 
@@ -61,7 +61,6 @@ Color in PDX is never applied directly. Every color a component uses comes from 
 
 - Theme ramps give base hues a **semantic name**: `Primary`, `Secondary`, `Tertiary`, `Neutral-Variant`, `Disabled`, the status ramps `Error`, `Warning`, `Success`, `Info`, and the accent ramps `Accent-Blue`, `-Darkblue`, `-Green`, `-Lightblue`, `-Linthgreen`, `-Orange`, `-Purple`, `-Yellow`; plus `Black` and `White`.
 - **Steps `000` … `1000`**, mirroring the base steps ×10: `Primary-500` = `mint-50`. Same logic: lower = darker, higher = lighter.
-- **Naming note:** the theme layer lives in the collection `02 Colors Alias`; its variables start with `Theme/…`. "Theme" and "Alias" mean the same layer.
 - Swapping the base hue behind a theme ramp is how a color gets replaced system-wide (e.g. a different Primary for another product).
 - Typical use of steps (pattern, not a rule):
   - `500` main color (fills, strong outlines)
@@ -154,7 +153,7 @@ Bindings to these are **open work**, even if no pixel changes.
 | Collection | Layer | Content | Modes |
 |---|---|---|---|
 | `01 Colors Base` | Base | Base palette | one |
-| `02 Colors Alias` | Theme | Theme ramps | one |
+| `02 Colors Theme` | Theme | Theme ramps | one |
 | `03 Color Roles` | Roles | Color roles | Light, Dark (prepared) |
 | `Typeface` | – | Font family (AkkuratStd), weights Light–Black | Baseline, Wireframe (switches to a neutral wireframe font) |
 | `Typescale` | – | Display, Headline, Title, Body, Label (size, line height, tracking, weight), paragraph spacing | one |
