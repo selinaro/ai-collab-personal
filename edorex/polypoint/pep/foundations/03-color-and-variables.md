@@ -140,7 +140,7 @@ The design system is maintained jointly by the DS team (Karin, Luca, Zoltan). Ne
 | `Schemes/*`, `State Layers/*` | Material 3 starter kit | Rebind by purpose, then delete |
 | `*Maincolors/not-use-Strong/*` | Old strong surfaces | Do not use; replace by `*Maincolors/*` |
 | Roles ending in `-shadeXXX` | Transitional: carry a shade, not a purpose. Still bound in several components, mostly without description | Create the missing purpose roles, then rebind when touching a component |
-| Old icon set `Icon` | Replaced by `.Icon-alternative`; still used in many components | Swap to `.Icon-alternative`, then **reset the instance's overrides** (right-click › Reset all changes): a color override on the old icon carries over to the new one when the layers have the same name, so the icon keeps a hard-coded or wrong color instead of its role. Check the icon color afterwards. |
+| Old icon set `Icon` | Replaced by `.Icon-alternative`; still used in many components | Swap to `.Icon-alternative`, then **check the icon color**: a color override on the old icon carries over to the new one when the layers have the same name. If it is a raw hex or a legacy variable, rebind it to the right `*Icon-Colors/…` role (or reset the fill override if the icon should use its default color). Don't use «Reset all changes» blindly — it also removes intended overrides. |
 | Dark values in `03 Color Roles` | Dark mode prepared, not released | Complete and review before Dark goes live |
 
 Bindings to these are **open work**, even if no pixel changes.
