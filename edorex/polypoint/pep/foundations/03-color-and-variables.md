@@ -55,7 +55,7 @@ Color in PDX is never applied directly. Every color a component uses comes from 
 - **21 steps per ramp**: `00` (black), `05`–`40` in steps of 5, `50` (the reference color), `60`, `70`, `80`, `90`, `92`, `94`, `95`, `96`, `98`, `99`, `100` (white). func-green and func-orange have an extra `45`. The number follows lightness: lower = darker, higher = lighter. The fine steps at the light end exist for tinted backgrounds and subtle states.
 - **Ramps stay complete**, even if a step is not used today. Gaps make future themes and dark mode harder; unused base steps cost nothing.
 
-> 🧩 Bau: Swatch-Reihen pro Familie mit `.Color` (bestehend ⚑ prüfen) oder neues `.Documentation/Swatch` (Farbfeld + Variablenname + Hex). Nur ausgewählte Familien zeigen (mint, grey, func-*), Rest als Verweis auf die Variablen-Ansicht.
+> 🧩 Bau: Swatch-Reihen mit `.Documentation/Swatch` (Farbfeld + Variablenname + Hex). Das bestehende `.Color` (File Assets) zeigt alte M3-Kürzel («P-50») und passt nicht zur heutigen Benennung → nicht verwenden. Nur ausgewählte Familien zeigen (mint, grey, func-*), Rest als Verweis auf die Variablen-Ansicht.
 
 ## A4 Theme ramps
 
@@ -131,7 +131,7 @@ Pattern: **`*<Category>/<role>`** or **`*<Category>/<Family>/<role>`** — two s
 
 ## A9 Ownership
 
-The design system is maintained jointly by the DS team (Karin, Luca, Zoltan). New roles, renamed roles and deletions are **agreed by the team before they are created** — not added by one person for one product. Without this step, products start adding their own variables and the system drifts apart again. ⚑ *(Wer im Streitfall entscheidet, ist offen → Governance-Seite.)*
+The design system is maintained jointly by the DS team (Karin, Luca, Zoltan). New roles, renamed roles and deletions are **agreed by the team before they are created** — not added by one person for one product. Without this step, products start adding their own variables and the system drifts apart again. If the team does not agree, the **majority decides (2 of 3)**.
 
 ## A10 Legacy & open work — do not use in new work
 
@@ -140,6 +140,7 @@ The design system is maintained jointly by the DS team (Karin, Luca, Zoltan). Ne
 | `Schemes/*`, `State Layers/*` | Material 3 starter kit | Rebind by purpose, then delete |
 | `*Maincolors/not-use-Strong/*` | Old strong surfaces | Do not use; replace by `*Maincolors/*` |
 | Roles ending in `-shadeXXX` | Transitional: carry a shade, not a purpose. Still bound in several components, mostly without description | Create the missing purpose roles, then rebind when touching a component |
+| Old icon set `Icon` | Replaced by `.Icon-alternative`; still used in many components | Swap to `.Icon-alternative`, then **reset the instance's overrides** (right-click › Reset all changes): a color override on the old icon carries over to the new one when the layers have the same name, so the icon keeps a hard-coded or wrong color instead of its role. Check the icon color afterwards. |
 | Dark values in `03 Color Roles` | Dark mode prepared, not released | Complete and review before Dark goes live |
 
 Bindings to these are **open work**, even if no pixel changes.
