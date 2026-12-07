@@ -29,6 +29,13 @@ Gegenstück für die allgemeine Projektarbeit: [projektarbeit.md](projektarbeit.
 - **Beispiele in der Doku sind echte Komponenten-Instanzen, nie Bilder** — sonst veraltet die Doku still. (PEP)
 - **Die Umsetzung (Storybook/Code) ist der Ist-Stand; das Design zieht nach, wenn die Umsetzung sinnvoll ist.** Doku-Texte vor dem Schreiben gegen die Umsetzung abgleichen. (PEP, Okt./Nov. 2026)
 
+## Mehrere Produkte, ein Design System
+
+- **Ein Theme für alle Produkte.** Farben, die nur einzelne Produkte brauchen, bekommen darin eine eigene Rolle mit Zweck. Die Description sagt, wo sie verwendet wird (Vorbild: Accent-Farben beim Avatar). (PEP, 7.12.2026)
+- **Getrennte Themes bzw. Modi pro Produkt erst, wenn dieselbe Rolle je Produkt anders aussehen muss** (z. B. eine andere Primary-Farbe). Bei einer Marke mit kleinen Abweichungen lohnt sich das nicht; bei mehreren Marken schon (Muster SMG: eine Marke = ein Modus). (PEP, 7.12.2026)
+- **Fremde Farbsets zuerst abgleichen, nicht übernehmen:** gleich mit Rolle · gleich ohne Rolle · fast gleich (angleichen) · sichtbar anders (Entscheid). Die echten Lücken zeigen sich dann meist als eine Familie mit klarem Zweck (PEP: Dienst-Farben). (PEP, 7.12.2026)
+- **Jemand muss neue Rollen freigeben und einordnen**, sonst entstehen pro Produkt eigene Variablen und das System driftet auseinander. (PEP, 7.12.2026)
+
 ## Aufräumen
 
 - **Alte Komponenten archivieren, nicht löschen** — eigene Archivseite pro Komponente, nicht publizierbar markiert. Test- und Screenshot-Material dagegen löschen (der Versionsverlauf genügt). (PEP, 8.10.2026)
