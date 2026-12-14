@@ -21,3 +21,12 @@ relies on the agent to commit and sync.
   specifically about `push`/`pull` syncing.
 - This is a personal/universal override of the carrier's "never push" rule, which
   applies to Hannes, not Selina.
+
+## Befehlsform `git -C` (14.12.2026)
+
+In `~/.claude/settings.json` stehen Erlaubnisregeln **nur** für Git in den ai-collab-Repos:
+`Bash(git -C /Users/selina/Projekte/ai-collab-edorex:*)`, `…-personal:*`, `…-team-synergies:*`.
+
+**How to apply:** Git-Befehle in diesen Repos immer als **`git -C <Repo-Pfad> <befehl>`** schreiben, einzeln, nie als `cd … && git …` und ohne Heredoc (Commit-Nachricht mit `-m`). Nur diese Form trifft die Regel.
+
+**Why:** Am 14.12.2026 hat die automatische Prüfung im Auto-Modus Commit/Push der Kanton-Aargau-Notizen zweimal blockiert (Push von Kundeninfos auf einen Server = möglicher Abfluss), auch nach einmaliger Freigabe. Selina musste im Terminal selbst committen und pushen und hat danach die Regeln ergänzt.
