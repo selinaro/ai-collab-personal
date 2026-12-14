@@ -12,3 +12,4 @@ Allgemeine Entscheide aus Projekten, unabhängig vom Design-System. Mit Datum un
 - **Den eigenen Beitrag als das benennen, was er ist:** Prüfung und Definition von «Ready» nach Standard, nicht «Ausarbeiten» fremder Entwürfe. (PEP, 27.10.2026)
 - **Zahlen in Stand-Papieren sind Momentaufnahmen.** Wichtiger als exakte Zählungen ist, die generelle Bedeutung der Arbeit zu zeigen. (PEP, 3.12.2026)
 - **Was nicht umgesetzt ist, bleibt offen, bis es ausdrücklich verworfen ist.** (3.11.2026)
+- **Testaufgaben aus den Anlässen der Nutzenden ableiten, nicht aus der Seitenstruktur oder aus Bewertungsfragen.** Erst klären, warum Leute überhaupt auf die Seite kommen; Bewertungsfragen («Ist die Navigation logisch?») sind keine Aufgaben, und «Finde Kachel X» prüft nur die Struktur gegen sich selbst. Das Wissen über die Anlässe hat meist die Kundin (Anfragen, Statistik). (Kanton Aargau ichhelfe, 10.12.2026)
