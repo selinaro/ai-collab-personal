@@ -39,3 +39,6 @@ Gegenstück für die allgemeine Projektarbeit: [projektarbeit.md](projektarbeit.
 ## Aufräumen
 
 - **Alte Komponenten archivieren, nicht löschen** — eigene Archivseite pro Komponente, nicht publizierbar markiert. Test- und Screenshot-Material dagegen löschen (der Versionsverlauf genügt). (PEP, 8.10.2026)
+- **«Unbenutzte» Variablen vor dem Löschen frisch prüfen und nach Ursache sortieren.** Bindungen auf allen Seiten, Alias-Verweise und Styles prüfen, kurz vor dem Löschen und nicht mit einer Liste von vor zwei Wochen. Unbenutzte Typografie-Variablen sind oft keine Leichen: Die Textstile binden wertgleiche Geschwister (z. B. Tracking der nächsten Grösse). Dann umhängen statt löschen, sonst verschwindet der Fehler nur aus dem Blick. Skalen (Abstände, Radien, Rampen) bleiben vollständig, auch wenn eine Stufe unbenutzt ist. (PEP, 17.12.2026)
+
+- **Instanz-Tausch per Skript (Lehre 17.12.2026):** `swapComponent` + `resetOverrides()` setzt auch Layout-Eigenschaften der Instanz zurück (absolute Position!) und Farb-Overrides, die über den Ebenenpfad der getauschten Glyphe laufen. Vorher layoutPositioning, x/y, constraints, opacity sichern und wiederherstellen; danach jede betroffene Komponente per Screenshot prüfen, nicht nur Properties zählen.
